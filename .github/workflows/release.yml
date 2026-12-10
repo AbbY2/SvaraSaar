@@ -1,4 +1,4 @@
-# Push a tag like v0.3.26 to build the portable zip and publish it as a GitHub release.
+# Push a tag like v0.3.27 to build the portable zip and publish it as a GitHub release.
 name: Release
 
 on:

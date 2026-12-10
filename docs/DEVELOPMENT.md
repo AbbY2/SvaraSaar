@@ -91,9 +91,9 @@ claude mcp add svarasaar -- "<unzipped folder>\tools\svarasaar-mcp.exe"   # from
 Make a release: update the version, then tag and push (the Release workflow builds and uploads the zip):
 
 ```powershell
-.\packaging\build-portable.ps1 -Version 0.3.26     # optional local check: artifacts\portable\SvaraSaar-0.3.26-win-x64.zip
-git tag v0.3.26
-git push origin v0.3.26
+.\packaging\build-portable.ps1 -Version 0.3.27     # optional local check: artifacts\portable\SvaraSaar-0.3.27-win-x64.zip
+git tag v0.3.27
+git push origin v0.3.27
 ```
 
 ## Rules
