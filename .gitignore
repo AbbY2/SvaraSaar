@@ -24,7 +24,18 @@ data/
 *.db-shm
 *.db-wal
 *.key
+*.ssbak
+*.before-restore-*
+settings.json
+!**/fixtures/settings.json
 *.wav
+# Certificates, private keys and local secrets
+*.p12
+*.pem
+*.snk
+.env
+.env.*
+.claude/settings.local.json
 !tests/**/fixtures/*.wav
 # Synthetic bench clips (Windows TTS voices) are fine to share; real recordings of people are not.
 !bench/hinglish-synthetic/*.wav
