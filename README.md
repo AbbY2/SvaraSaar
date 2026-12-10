@@ -199,8 +199,10 @@ Needs the .NET 10 SDK or newer; Visual Studio isn't required. See [docs/DEVELOPM
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. Before opening one, please run the tests (`dotnet test`); warnings
-are treated as errors. Never commit anything from a data folder: transcripts, keys or audio.
+Bug reports, ideas and pull requests are welcome. Please read the [contributing guide](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md). Questions and ideas go to
+[Discussions](https://github.com/AbbY2/SvaraSaar/discussions); security problems are reported privately as
+described in the [security policy](SECURITY.md).
 
 ## 📄 License
 

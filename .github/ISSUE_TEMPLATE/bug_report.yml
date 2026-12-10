@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in SvaraSaar does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **do not paste real meeting transcripts, audio or other people's names**.
+        For a security problem, use the Security tab instead of an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+      placeholder: "1. Joined a Teams call in Chrome\n2. Pressed Start notes\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SvaraSaar version
+      description: Settings shows it, or the name of the file you downloaded.
+      placeholder: "0.3.28"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - Installer (setup-x64.exe)
+        - Portable zip
+        - Built from source
+        - MSIX
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: input
+    id: callapp
+    attributes:
+      label: Call app and language (if it is about a call)
+      placeholder: "Teams in Edge, Hinglish"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines
+      description: From `%LOCALAPPDATA%\SvaraSaar\logs\svarasaar.log`, around the time it happened. Please read them first.
+      render: text
