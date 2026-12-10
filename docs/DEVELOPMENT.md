@@ -91,9 +91,9 @@ claude mcp add svarasaar -- "<unzipped folder>\tools\svarasaar-mcp.exe"   # from
 Make a release: update the version, then tag and push (the Release workflow builds and uploads the installer and the zip):
 
 ```powershell
-.\packaging\build-installer.ps1 -Version 0.3.28   # optional local check (needs Inno Setup 6): artifacts\installer\ and artifacts\portable\
-git tag v0.3.28
-git push origin v0.3.28
+.\packaging\build-installer.ps1 -Version 0.3.29   # optional local check (needs Inno Setup 6): artifacts\installer\ and artifacts\portable\
+git tag v0.3.29
+git push origin v0.3.29
 ```
 
 ## Rules

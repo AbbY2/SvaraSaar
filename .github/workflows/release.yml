@@ -1,4 +1,4 @@
-# Push a tag like v0.3.28 to build the installer and the portable zip and publish them as a GitHub release.
+# Push a tag like v0.3.29 to build the installer and the portable zip and publish them as a GitHub release.
 # Run it by hand (Actions › Release › Run workflow) for a dry run: it builds both and keeps them as run
 # artifacts, without publishing a release.
 name: Release
@@ -56,4 +56,4 @@ jobs:
           $version = $env:VERSION.TrimStart('v')
           $setup = "artifacts/installer/SvaraSaar-$version-setup-x64.exe"
           $zip = "artifacts/portable/SvaraSaar-$version-win-x64.zip"
-          gh release create $env:GITHUB_REF_NAME $setup "$setup.sha256" $zip "$zip.sha256" --title "SvaraSaar $version" --notes-file packaging/release-notes.md
+          gh release create $env:GITHUB_REF_NAME $setup "$setup.sha256" $zip "$zip.sha256" --title "SvaraSaar $version" --notes-file packaging/release-notes.md --generate-notes

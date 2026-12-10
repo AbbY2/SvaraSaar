@@ -14,7 +14,7 @@ Both are self-contained (the .NET and Windows App SDK runtimes are included) and
 
 ```powershell
 winget install JRSoftware.InnoSetup                 # once
-.\packaging\build-installer.ps1 -Version 0.3.28
+.\packaging\build-installer.ps1 -Version 0.3.29
 ```
 
 ## MSIX

@@ -1,5 +1,5 @@
 ; SvaraSaar installer (Inno Setup 6). Built by packaging\build-installer.ps1 from the portable folder:
-;   ISCC.exe /DAppVersion=0.3.28 /DSourceDir=<portable folder> /DOutputDir=<folder> SvaraSaar.iss
+;   ISCC.exe /DAppVersion=0.3.29 /DSourceDir=<portable folder> /DOutputDir=<folder> SvaraSaar.iss
 ; Installs for the current user by default (no admin needed) into %LOCALAPPDATA%\Programs\SvaraSaar;
 ; the user can choose "all users" instead. Uninstalling keeps the meetings in %LOCALAPPDATA%\SvaraSaar.
 
