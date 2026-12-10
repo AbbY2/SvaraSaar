@@ -73,7 +73,7 @@ public sealed class MinutesTests
         MeetingMinutes.Word(Sample(transcript: true), stream);
         stream.Position = 0;
         using var doc = WordprocessingDocument.Open(stream, false);
-        var text = doc.MainDocumentPart!.Document.Body!.InnerText;
+        var text = doc.MainDocumentPart!.Document!.Body!.InnerText;
         Assert.Contains("Minutes of meeting: Invoice API timeout and timezone bug fixes", text, StringComparison.Ordinal);
         Assert.Contains("Angular upgrade moves to next sprint", text, StringComparison.Ordinal);
         Assert.Contains("Main aaj index add kar dunga", text, StringComparison.Ordinal);
