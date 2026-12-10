@@ -1,9 +1,17 @@
-# Push a tag like v0.3.27 to build the portable zip and publish it as a GitHub release.
+# Push a tag like v0.3.28 to build the installer and the portable zip and publish them as a GitHub release.
+# Run it by hand (Actions › Release › Run workflow) for a dry run: it builds both and keeps them as run
+# artifacts, without publishing a release.
 name: Release
 
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version for the dry run (x.y.z)'
+        required: true
+        default: '0.0.0'
 
 permissions:
   contents: write
@@ -11,21 +19,41 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
+    env:
+      VERSION: ${{ github.event_name == 'push' && github.ref_name || inputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
       - name: Test
         run: dotnet test tests/SvaraSaar.Tests -c Release -nologo
       - name: Build the portable zip
         shell: pwsh
-        run: ./packaging/build-portable.ps1 -Version $env:GITHUB_REF_NAME.TrimStart('v')
+        run: ./packaging/build-portable.ps1 -Version $env:VERSION.TrimStart('v')
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Build the installer
+        shell: pwsh
+        run: ./packaging/build-installer.ps1 -Version $env:VERSION.TrimStart('v')
+      - name: Keep the files (dry run)
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: SvaraSaar-dry-run
+          path: |
+            artifacts/installer/*.exe
+            artifacts/installer/*.sha256
+          retention-days: 3
       - name: Publish the release
+        if: github.event_name == 'push'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $version = $env:VERSION.TrimStart('v')
+          $setup = "artifacts/installer/SvaraSaar-$version-setup-x64.exe"
           $zip = "artifacts/portable/SvaraSaar-$version-win-x64.zip"
-          gh release create $env:GITHUB_REF_NAME $zip "$zip.sha256" --title "SvaraSaar $version" --notes-file packaging/release-notes.md
+          gh release create $env:GITHUB_REF_NAME $setup "$setup.sha256" $zip "$zip.sha256" --title "SvaraSaar $version" --notes-file packaging/release-notes.md

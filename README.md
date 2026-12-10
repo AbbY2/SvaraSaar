@@ -114,9 +114,12 @@ says *"kal tak bhej dena"*. SvaraSaar does it differently:
 
 ## 🚀 Quick start
 
-1. **Download** `SvaraSaar-<version>-win-x64.zip` from the [latest release](https://github.com/AbbY2/SvaraSaar/releases/latest).
-2. **Unzip** it anywhere, for example `C:\Apps\SvaraSaar`, and run **`SvaraSaar.exe`**.
-   The app isn't code-signed yet, so Windows SmartScreen may ask first: choose **More info → Run anyway**.
+1. **Download** `SvaraSaar-<version>-setup-x64.exe` from the [latest release](https://github.com/AbbY2/SvaraSaar/releases/latest).
+2. **Run the installer.** No admin rights needed; it adds SvaraSaar to the Start menu, and you can remove it any
+   time from **Settings › Apps**. The app isn't code-signed yet, so Windows SmartScreen may ask first:
+   choose **More info → Run anyway**.
+
+   Prefer no installer? Download `SvaraSaar-<version>-win-x64.zip` instead, unzip it anywhere and run `SvaraSaar.exe`.
 3. **Follow the welcome screen**: your name, your usual call language, and whether to start at sign-in.
    The speech models download once (a few hundred MB).
 4. **Join a call.** SvaraSaar asks *"take notes?"* in a small bar on top. Press **Start notes** (or **Ctrl+Alt+N**).
@@ -127,7 +130,7 @@ Nothing else to install: the .NET runtime and Windows App SDK are included.
 You can check the download against the `.sha256` file on the release page:
 
 ```powershell
-Get-FileHash .\SvaraSaar-0.3.27-win-x64.zip -Algorithm SHA256
+Get-FileHash .\SvaraSaar-0.3.28-setup-x64.exe -Algorithm SHA256
 ```
 
 ## 🧠 Who writes the notes?
@@ -148,7 +151,7 @@ assistant can then answer *"what's on my plate today?"* or *"draft the minutes o
 from your own meetings.
 
 ```powershell
-claude mcp add svarasaar -- "C:\Apps\SvaraSaar\tools\svarasaar-mcp.exe"
+claude mcp add svarasaar -- "$env:LOCALAPPDATA\Programs\SvaraSaar\tools\svarasaar-mcp.exe"   # installed with the Setup.exe
 ```
 
 For notes with no API key, copy the folders in [`skills/`](skills) to `%USERPROFILE%\.claude\skills\` and ask
@@ -179,7 +182,7 @@ Microsoft.Extensions.AI · Model Context Protocol C# SDK · Foundry Local
 | --- | --- |
 | [**Features in detail**](docs/FEATURES.md) | Every feature, how it behaves, and what was measured while building it |
 | [**Developing SvaraSaar**](docs/DEVELOPMENT.md) | Solution layout, CLI, benchmarks, building, testing and making a release |
-| [**Packaging**](packaging/README.md) | Portable zip, MSIX, auto-update and winget |
+| [**Packaging**](packaging/README.md) | Installer, portable zip, MSIX, auto-update and winget |
 | [**Third-party notices**](THIRD-PARTY-NOTICES.md) | Licences of every library and model |
 
 ## 🧑‍💻 Build from source

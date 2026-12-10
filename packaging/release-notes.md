@@ -1,20 +1,25 @@
 ## Download
 
-**SvaraSaar-…-win-x64.zip**: the portable app for Windows 10 (version 2004) or Windows 11, 64-bit.
+Two ways to get SvaraSaar for Windows 10 (version 2004) or Windows 11, 64-bit. Both include the .NET and Windows
+App SDK runtimes, so nothing else needs installing.
 
-1. Download the zip and unzip it anywhere (for example `C:\Apps\SvaraSaar`).
-2. Run `SvaraSaar.exe`. Nothing else needs installing: the .NET and Windows App SDK runtimes are included.
-3. The first run downloads the speech models (a few hundred MB; larger if you pick a bigger model in Settings).
+| File | What it is |
+| --- | --- |
+| **SvaraSaar-…-setup-x64.exe** | **Installer (recommended).** No admin rights needed: installs for you into `%LOCALAPPDATA%\Programs\SvaraSaar`, adds a Start menu shortcut, and can be removed from Settings › Apps. |
+| **SvaraSaar-…-win-x64.zip** | Portable app: unzip anywhere (for example `C:\Apps\SvaraSaar`) and run `SvaraSaar.exe`. |
 
-Windows SmartScreen may say "Windows protected your PC" because the exe is not code-signed yet. Choose
-**More info → Run anyway** if you trust this download. You can check the file against the `.sha256` file next to it:
+The first run downloads the speech models (a few hundred MB; larger if you pick a bigger model in Settings).
+Installing a newer version over an older one keeps your meetings and settings, and so does uninstalling.
+
+Windows SmartScreen may say "Windows protected your PC" because the files are not code-signed yet. Choose
+**More info → Run anyway** if you trust this download. You can check a file against the `.sha256` file next to it:
 
 ```powershell
-Get-FileHash .\SvaraSaar-*-win-x64.zip -Algorithm SHA256
+Get-FileHash .\SvaraSaar-*-setup-x64.exe -Algorithm SHA256
 ```
 
-`tools\svarasaar-mcp.exe` is the MCP server for Claude Code and other MCP clients, and `tools\svarasaar.exe`
-is the command-line tool. See the README for both.
+`tools\svarasaar-mcp.exe` (in the install or unzipped folder) is the MCP server for Claude Code and other MCP
+clients, and `tools\svarasaar.exe` is the command-line tool. See the README for both.
 
 Your meetings stay on your PC: transcripts and notes are kept in an encrypted database in
 `%LOCALAPPDATA%\SvaraSaar`, and nothing is sent anywhere unless you choose a cloud model in Settings.

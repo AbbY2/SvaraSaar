@@ -17,7 +17,7 @@ Solution layout, the command-line pipeline, benchmarks, and how to build, test a
 | `src/SvaraSaar.Mcp` | MCP server `svarasaar-mcp` (stdio), 19 tools: `ask_all_meetings`, `get_commitments`, `get_compliance`, `get_team_topics`, `get_day`, `list_conversations`, `get_transcript`, `search`, `list_todos`, `update_todo`, `add_todo`, `list_topics`, `get_topic`, `get_extraction_guide`, `get_unprocessed`, `save_extraction`, `get_topic_merge_guide`, `merge_topics`, `get_meeting_for_recap` |
 | `skills/` | Claude Code skills: `svarasaar-process` (make notes and merge duplicate topics with no API key) and `svarasaar-today` (plan and do the day's to-dos) |
 | `src/SvaraSaar.Integrations` | Calendar (ICS feed: recurrence, time zones, moved and cancelled meetings) and task sync (GitHub, Jira, Azure DevOps, Microsoft To Do) |
-| `packaging/` | `build-portable.ps1`: the portable zip for GitHub Releases (`SvaraSaar.exe` with `tools\svarasaar.exe` and `tools\svarasaar-mcp.exe`). `build-msix.ps1`: MSIX with the same, .appinstaller auto-update, winget manifests. See [packaging/README.md](../packaging/README.md). `icon/` draws the icon set |
+| `packaging/` | `build-installer.ps1`: the Setup.exe for GitHub Releases (Inno Setup, `installer/SvaraSaar.iss`; per-user, no admin). `build-portable.ps1`: the portable zip (`SvaraSaar.exe` with `tools\svarasaar.exe` and `tools\svarasaar-mcp.exe`). `build-msix.ps1`: MSIX with the same, .appinstaller auto-update, winget manifests. See [packaging/README.md](../packaging/README.md). `icon/` draws the icon set |
 | `.github/workflows/` | `ci.yml` builds and tests every push; `release.yml` builds the portable zip and publishes a GitHub release when a `v*.*.*` tag is pushed |
 | `tests/SvaraSaar.Tests` | xUnit v3 on Microsoft.Testing.Platform; no microphone, model or network needed |
 
@@ -88,12 +88,12 @@ claude mcp add svarasaar -- svarasaar-mcp      # when installed from the MSIX
 claude mcp add svarasaar -- "<unzipped folder>\tools\svarasaar-mcp.exe"   # from the portable zip
 ```
 
-Make a release: update the version, then tag and push (the Release workflow builds and uploads the zip):
+Make a release: update the version, then tag and push (the Release workflow builds and uploads the installer and the zip):
 
 ```powershell
-.\packaging\build-portable.ps1 -Version 0.3.27     # optional local check: artifacts\portable\SvaraSaar-0.3.27-win-x64.zip
-git tag v0.3.27
-git push origin v0.3.27
+.\packaging\build-installer.ps1 -Version 0.3.28   # optional local check (needs Inno Setup 6): artifacts\installer\ and artifacts\portable\
+git tag v0.3.28
+git push origin v0.3.28
 ```
 
 ## Rules

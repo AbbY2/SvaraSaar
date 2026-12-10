@@ -1,5 +1,24 @@
 # Packaging SvaraSaar
 
+## GitHub Releases: installer and portable zip
+
+What the Release workflow publishes for every `v*.*.*` tag:
+
+- `build-installer.ps1` → `artifacts\installer\SvaraSaar-<version>-setup-x64.exe` (Inno Setup 6, script in
+  `installer\SvaraSaar.iss`). Per-user by default, no admin: installs into `%LOCALAPPDATA%\Programs\SvaraSaar`, Start
+  menu shortcut, optional desktop shortcut, uninstaller in Settings › Apps. Uninstalling removes the start-at-sign-in
+  entry but keeps the user's data in `%LOCALAPPDATA%\SvaraSaar`. Runs `build-portable.ps1` first when needed.
+- `build-portable.ps1` → `artifacts\portable\SvaraSaar-<version>-win-x64.zip`: unzip and run.
+
+Both are self-contained (the .NET and Windows App SDK runtimes are included) and come with a `.sha256` file.
+
+```powershell
+winget install JRSoftware.InnoSetup                 # once
+.\packaging\build-installer.ps1 -Version 0.3.28
+```
+
+## MSIX
+
 `build-msix.ps1` builds one MSIX holding the app, `svarasaar-mcp` (MCP server) and `svarasaar` (CLI).
 Output goes to `artifacts\msix\` (git-ignored).
 
