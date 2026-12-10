@@ -55,7 +55,8 @@ public sealed class BackupTests : IDisposable
 
         Assert.False(info.Portable);
         Assert.True(info.Bytes > 0);
-        Assert.Equal("svarasaar-backup-2026-11-11-143000.ssbak", info.Name);
+        // Named in the PC's local time: 14:30 in India, 09:00 on a UTC build machine.
+        Assert.Equal($"svarasaar-backup-{Now.ToLocalTime():yyyy-MM-dd-HHmmss}.ssbak", info.Name);
         var bytes = File.ReadAllBytes(info.Path);
         Assert.DoesNotContain("SQLite format 3", System.Text.Encoding.ASCII.GetString(bytes, 0, 16), StringComparison.Ordinal);
         using (var live = SvaraSaarDatabase.Open(Db, "pc-key"))
