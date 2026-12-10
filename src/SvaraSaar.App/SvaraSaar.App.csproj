@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- WinUI 3 shell: pages, tray icon, floating meeting bar.
+       Runs unpackaged and self-contained by default so `dotnet run` works without the Visual Studio WinUI workload.
+       `-p:Packaged=true` builds the MSIX instead (Package.appxmanifest); packaging/build-msix.ps1 drives it. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(SvaraSaarWindowsTfm)</TargetFramework>
+    <TargetPlatformMinVersion>$(SvaraSaarWindowsMin)</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>$(SvaraSaarWindowsMin)</SupportedOSPlatformVersion>
+    <RootNamespace>SvaraSaar.App</RootNamespace>
+    <AssemblyName>SvaraSaar</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\SvaraSaar.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType Condition="'$(Packaged)' != 'true'">None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <!-- MeetingBar reads the cursor position through LibraryImport. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Program.cs provides Main (single instance). -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+  <!-- MSIX build. Signing is on only when a certificate is passed (PackageCertificateKeyFile + password). -->
+  <PropertyGroup Condition="'$(Packaged)' == 'true'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxBundle>Never</AppxBundle>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
+    <UapAppxPackageBuildMode Condition="'$(UapAppxPackageBuildMode)' == ''">SideloadOnly</UapAppxPackageBuildMode>
+    <AppxPackageDir>$(MSBuildThisFileDirectory)..\..\artifacts\msix\</AppxPackageDir>
+    <AppxPackageSigningEnabled Condition="'$(PackageCertificateKeyFile)' == ''">false</AppxPackageSigningEnabled>
+    <AppxPackageSigningEnabled Condition="'$(PackageCertificateKeyFile)' != ''">true</AppxPackageSigningEnabled>
+  </PropertyGroup>
+  <!-- The MCP server, published separately (self-contained), goes in the package's tools\ folder. -->
+  <ItemGroup Condition="'$(Packaged)' == 'true' and '$(McpPublishDir)' != ''">
+    <Content Include="$(McpPublishDir)\**\*" Link="tools\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Window, taskbar and tray icons (the PNGs are content already). -->
+    <Content Include="Assets\*.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SvaraSaar.Pipeline\SvaraSaar.Pipeline.csproj" />
+    <ProjectReference Include="..\SvaraSaar.Ai\SvaraSaar.Ai.csproj" />
+    <ProjectReference Include="..\SvaraSaar.Integrations\SvaraSaar.Integrations.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="H.NotifyIcon.WinUI" />
+    <PackageReference Include="Microsoft.AI.Foundry.Local" />
+  </ItemGroup>
+</Project>

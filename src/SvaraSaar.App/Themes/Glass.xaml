@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SvaraSaar "Glass" look: an original translucent style inspired by the layered-glass trend (frosted
+    material, specular rim light, soft top highlight, generous rounding). Built only from Windows materials:
+    the window uses Desktop Acrylic and these brushes sit on top of it. Every key here also exists in
+    Standard.xaml, so pages can switch looks without changes.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <!-- Panel: milky glass, brighter at the top like light falling on it. -->
+            <LinearGradientBrush x:Key="SvCardFill" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#C8FFFFFF" Offset="0" />
+                <GradientStop Color="#80FFFFFF" Offset="0.55" />
+                <GradientStop Color="#99F4F7FB" Offset="1" />
+            </LinearGradientBrush>
+            <!-- Rim: a bright specular edge top-left fading to a faint edge bottom-right. -->
+            <LinearGradientBrush x:Key="SvCardStroke" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FFFFFFFF" Offset="0" />
+                <GradientStop Color="#99FFFFFF" Offset="0.4" />
+                <GradientStop Color="#33A0AEC0" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SvBarFill" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#D9FFFFFF" Offset="0" />
+                <GradientStop Color="#A6FFFFFF" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="SvPageFill" Color="Transparent" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <LinearGradientBrush x:Key="SvCardFill" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#38FFFFFF" Offset="0" />
+                <GradientStop Color="#17FFFFFF" Offset="0.55" />
+                <GradientStop Color="#1F8FB4FF" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SvCardStroke" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#8CFFFFFF" Offset="0" />
+                <GradientStop Color="#33FFFFFF" Offset="0.45" />
+                <GradientStop Color="#14FFFFFF" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="SvBarFill" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#4DFFFFFF" Offset="0" />
+                <GradientStop Color="#26FFFFFF" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="SvPageFill" Color="Transparent" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SvCardFill" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SvCardStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SvBarFill" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SvPageFill" Color="{ThemeResource SystemColorWindowColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <CornerRadius x:Key="SvCardRadius">18</CornerRadius>
+    <Thickness x:Key="SvCardBorder">1.2</Thickness>
+</ResourceDictionary>

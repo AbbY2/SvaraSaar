@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- MCP server (stdio) over the same encrypted database, for Claude Code, Claude Desktop, VS Code. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(SvaraSaarWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SvaraSaarWindowsMin)</SupportedOSPlatformVersion>
+    <AssemblyName>svarasaar-mcp</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SvaraSaar.Ai\SvaraSaar.Ai.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="ModelContextProtocol" />
+  </ItemGroup>
+</Project>

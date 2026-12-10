@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+AppPackages/
+BundleArtifacts/
+# MSIX packages, published tools, .appinstaller and winget output from packaging/build-msix.ps1
+artifacts/
+*.pfx
+
+# Models are downloaded on first run, never committed
+models/
+# ...but source folders named Models are code (Windows matches "models/" without case): keep them
+!src/**/Models/
+*.onnx
+*.bin
+*.gguf
+
+# Personal data: transcripts, keys, audio (never commit)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.key
+*.wav
+!tests/**/fixtures/*.wav
+# Synthetic bench clips (Windows TTS voices) are fine to share; real recordings of people are not.
+!bench/hinglish-synthetic/*.wav
+bench/real/

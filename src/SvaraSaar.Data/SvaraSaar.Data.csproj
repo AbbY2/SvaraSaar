@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Encrypted SQLite store (SQLite3 Multiple Ciphers), migrations, FTS5 search, DPAPI-sealed key. -->
+  <PropertyGroup>
+    <TargetFramework>$(SvaraSaarWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SvaraSaarWindowsMin)</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SvaraSaar.Core\SvaraSaar.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3mc" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+  </ItemGroup>
+</Project>

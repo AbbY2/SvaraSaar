@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SvaraSaar.App.MeetingBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="SvaraSaar meeting bar">
+    <Grid x:Name="Root" Padding="12,8" ColumnSpacing="10" Background="{ThemeResource SvBarFill}"
+          BorderBrush="{ThemeResource SvCardStroke}" BorderThickness="{ThemeResource SvCardBorder}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <!-- Drag handle: the bar has no title bar, so it moves by this grip. -->
+        <Border x:Name="Grip" Background="Transparent" Padding="2,8" VerticalAlignment="Stretch"
+                PointerPressed="OnGripPressed" PointerMoved="OnGripMoved" PointerReleased="OnGripReleased" PointerCaptureLost="OnGripReleased"
+                ToolTipService.ToolTip="Drag to move" AutomationProperties.Name="Move the meeting bar">
+            <FontIcon Glyph="&#xE76F;" FontSize="14" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center" />
+        </Border>
+        <Ellipse x:Name="Dot" Grid.Column="1" Width="12" Height="12" VerticalAlignment="Center" Fill="Gray" />
+        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+            <TextBlock x:Name="Headline" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+            <TextBlock x:Name="Detail" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" MaxLines="2" />
+        </StackPanel>
+
+        <!-- Shown while waiting for consent -->
+        <StackPanel x:Name="ConsentButtons" Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Button x:Name="CopyNotice" Content="Copy notice" Click="OnCopyNotice"
+                    ToolTipService.ToolTip="Copies a short 'notes are being taken' line to paste into the meeting chat" />
+            <Button Content="Start notes" Click="OnStart" Style="{StaticResource AccentButtonStyle}"
+                    ToolTipService.ToolTip="Everyone in this meeting knows notes are being taken" />
+            <Button Content="Not this meeting" Click="OnDecline" />
+        </StackPanel>
+
+        <!-- Live captions: the newest line heard (appears a few seconds after it is said) -->
+        <TextBlock x:Name="Caption" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Margin="0,4,0,0" FontSize="13"
+                   TextTrimming="CharacterEllipsis" MaxLines="1" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+
+        <!-- Shown while taking notes -->
+        <StackPanel x:Name="ListeningButtons" Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Visibility="Collapsed">
+            <ToggleButton x:Name="Pause" Content="Pause" Click="OnPause" />
+            <Button Content="Mark moment" Click="OnMark" ToolTipService.ToolTip="Highlights this moment in the day's notes" />
+            <Button Content="Stop notes" Click="OnDecline" ToolTipService.ToolTip="No more notes in this meeting" />
+            <Button Content="Hide" Click="OnHide" />
+        </StackPanel>
+    </Grid>
+</Window>

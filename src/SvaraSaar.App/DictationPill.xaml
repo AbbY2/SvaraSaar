@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SvaraSaar.App.DictationPill"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="SvaraSaar dictation">
+    <Grid x:Name="Root" Padding="14,8" ColumnSpacing="12" Background="{ThemeResource SvBarFill}"
+          BorderBrush="{ThemeResource SvCardStroke}" BorderThickness="{ThemeResource SvCardBorder}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Width="30" Height="30" VerticalAlignment="Center">
+            <Ellipse x:Name="Halo" Fill="{ThemeResource SvLiveFill}" />
+            <FontIcon x:Name="Icon" Glyph="&#xE720;" FontSize="15" Foreground="{StaticResource SvLiveBrush}" />
+        </Grid>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+            <TextBlock x:Name="Headline" Style="{StaticResource BodyStrongTextBlockStyle}" Text="Listening" TextTrimming="CharacterEllipsis" />
+            <ProgressBar x:Name="Meter" Maximum="1" Value="0" MinWidth="150" />
+            <TextBlock x:Name="Detail" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" Visibility="Collapsed" />
+        </StackPanel>
+        <TextBlock x:Name="Clock" Grid.Column="2" FontSize="12" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="0:00" />
+    </Grid>
+</Window>

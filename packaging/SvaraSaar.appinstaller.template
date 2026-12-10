@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filled in by build-msix.ps1 -UpdateUrl. Windows checks this file on launch and in the background, and
+     installs a newer SvaraSaar when the version here goes up. Upload it next to the .msix. -->
+<AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2021"
+              Uri="{{UPDATE_URL}}SvaraSaar.appinstaller"
+              Version="{{VERSION}}">
+  <MainPackage Name="{{NAME}}"
+               Publisher="{{PUBLISHER}}"
+               Version="{{VERSION}}"
+               ProcessorArchitecture="{{ARCH}}"
+               Uri="{{UPDATE_URL}}{{MSIX}}" />
+  <UpdateSettings>
+    <OnLaunch HoursBetweenUpdateChecks="12" ShowPrompt="false" UpdateBlocksActivation="false" />
+    <AutomaticBackgroundTask />
+    <ForceUpdateFromAnyVersion>false</ForceUpdateFromAnyVersion>
+  </UpdateSettings>
+</AppInstaller>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Calendar (Microsoft Graph, Google) and task sync (To Do, Jira, Azure DevOps, GitHub). v1 work. -->
+  <PropertyGroup>
+    <TargetFramework>$(SvaraSaarWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SvaraSaarWindowsMin)</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SvaraSaar.Data\SvaraSaar.Data.csproj" />
+  </ItemGroup>
+</Project>

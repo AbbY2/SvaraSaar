@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX package for SvaraSaar. Used only when building with -p:Packaged=true (see packaging/build-msix.ps1);
+  normal builds stay unpackaged.
+
+  Publisher must match the signing certificate's subject. build-msix.ps1 replaces it, and the Store
+  replaces Identity with the values from Partner Center.
+
+  - StartupTask: start in the tray at sign-in (the user controls it in Settings > Apps > Startup).
+  - FileSystemWriteVirtualization disabled: data stays in %LOCALAPPDATA%\SvaraSaar, so svarasaar-mcp
+    (started by Claude Code outside the package) opens the same database. Needs unvirtualizedResources.
+  - svarasaar-mcp and svarasaar: the MCP server and the CLI ship in tools\ with command aliases, so
+    Claude Code (and a terminal) can run them by name.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap5 desktop desktop4 desktop6 rescap">
+
+  <Identity Name="SvaraSaar.Intelligence" Publisher="CN=SvaraSaar Dev" Version="0.1.0.0" />
+
+  <Properties>
+    <DisplayName>SvaraSaar</DisplayName>
+    <PublisherDisplayName>SvaraSaar</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Private meeting notes for Hindi, English and Hinglish calls, made on your PC.</Description>
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
+      <uap:VisualElements
+        DisplayName="SvaraSaar"
+        Description="Private meeting notes, made on your PC."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <uap5:Extension Category="windows.startupTask">
+          <uap5:StartupTask TaskId="SvaraSaarStartup" Enabled="false" DisplayName="SvaraSaar" />
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+
+    <Application Id="Mcp" Executable="tools\svarasaar-mcp.exe" EntryPoint="Windows.FullTrustApplication"
+                 desktop4:Subsystem="console" desktop4:SupportsMultipleInstances="true">
+      <uap:VisualElements
+        DisplayName="SvaraSaar MCP server"
+        Description="Lets Claude Code read and write your SvaraSaar notes."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        AppListEntry="none" />
+      <Extensions>
+        <uap3:Extension Category="windows.appExecutionAlias" EntryPoint="Windows.FullTrustApplication" Executable="tools\svarasaar-mcp.exe">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="svarasaar-mcp.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+
+    <Application Id="Cli" Executable="tools\svarasaar.exe" EntryPoint="Windows.FullTrustApplication"
+                 desktop4:Subsystem="console" desktop4:SupportsMultipleInstances="true">
+      <uap:VisualElements
+        DisplayName="SvaraSaar command line"
+        Description="svarasaar: status, notes, keys, export."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        AppListEntry="none" />
+      <Extensions>
+        <uap3:Extension Category="windows.appExecutionAlias" EntryPoint="Windows.FullTrustApplication" Executable="tools\svarasaar.exe">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="svarasaar.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <rescap:Capability Name="unvirtualizedResources" />
+    <DeviceCapability Name="microphone" />
+  </Capabilities>
+</Package>

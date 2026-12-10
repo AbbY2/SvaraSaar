@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SvaraSaar.Ai/SvaraSaar.Ai.csproj" />
+    <Project Path="src/SvaraSaar.App/SvaraSaar.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/SvaraSaar.Audio/SvaraSaar.Audio.csproj" />
+    <Project Path="src/SvaraSaar.Core/SvaraSaar.Core.csproj" />
+    <Project Path="src/SvaraSaar.Data/SvaraSaar.Data.csproj" />
+    <Project Path="src/SvaraSaar.Integrations/SvaraSaar.Integrations.csproj" />
+    <Project Path="src/SvaraSaar.Mcp/SvaraSaar.Mcp.csproj" />
+    <Project Path="src/SvaraSaar.Pipeline/SvaraSaar.Pipeline.csproj" />
+    <Project Path="src/SvaraSaar.Speech/SvaraSaar.Speech.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SvaraSaar.Tests/SvaraSaar.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SvaraSaar.Cli/SvaraSaar.Cli.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,55 @@
+<Project>
+  <!-- Central package versions. Add new packages here, then reference them without a version. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- App shell -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.6.5" />
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageVersion Include="H.NotifyIcon.WinUI" Version="2.4.1" />
+
+    <!-- Audio: WASAPI capture (mic, loopback, per-process loopback) and Silero VAD on ONNX Runtime -->
+    <PackageVersion Include="NAudio.Wasapi" Version="3.3.0" />
+    <PackageVersion Include="NAudio.Core" Version="3.3.0" />
+    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.31.1" />
+    <!-- Word pieces for the meaning-search model (SentencePiece, XLM-R vocabulary) -->
+    <PackageVersion Include="Microsoft.ML.Tokenizers" Version="2.0.1" />
+    <!-- Built-in echo cancellation: WebRTC audio processing (AEC3), BSD; .NET wrapper by SoundFlow, MIT. x64 native only. -->
+    <PackageVersion Include="SoundFlow.Extensions.WebRtc.Apm" Version="1.4.2" />
+
+    <!-- Speech to text: Whisper.net (whisper.cpp) with the CPU runtime -->
+    <PackageVersion Include="Whisper.net" Version="1.9.1" />
+    <PackageVersion Include="Whisper.net.Runtime" Version="1.9.1" />
+    <!-- GPU speech-to-text through Vulkan (Intel, AMD and NVIDIA GPUs); falls back to the CPU runtime -->
+    <PackageVersion Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" />
+
+    <!-- Speaker ID: sherpa-onnx speaker embeddings -->
+    <PackageVersion Include="org.k2fsa.sherpa.onnx" Version="2.0.1" />
+
+    <!-- Note-making models: one IChatClient for every OpenAI-compatible endpoint (Foundry Local, Ollama, OpenAI, Groq) -->
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="10.11.0" />
+    <!-- Minutes of meeting as Word files (MIT, Microsoft) -->
+    <PackageVersion Include="DocumentFormat.OpenXml" Version="3.3.0" />
+    <!-- Built-in notes: Foundry Local runs a small model inside the app (MIT; models carry their own licences) -->
+    <PackageVersion Include="Microsoft.AI.Foundry.Local" Version="2.3.1" />
+
+    <!-- Screen lock and sleep/resume notifications -->
+    <PackageVersion Include="Microsoft.Win32.SystemEvents" Version="10.0.14" />
+
+    <!-- Developer command line -->
+    <PackageVersion Include="System.CommandLine" Version="2.0.14" />
+
+    <!-- Storage: SQLite with SQLite3 Multiple Ciphers (encrypted, FTS5 included) -->
+    <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.14" />
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3mc" Version="2.1.11" />
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.14" />
+
+    <!-- MCP server -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
+
+    <!-- Tests (run on Microsoft.Testing.Platform, see global.json) -->
+    <PackageVersion Include="xunit.v3" Version="4.0.2" />
+  </ItemGroup>
+</Project>

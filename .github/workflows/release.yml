@@ -1,0 +1,31 @@
+# Push a tag like v0.3.26 to build the portable zip and publish it as a GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - name: Test
+        run: dotnet test tests/SvaraSaar.Tests -c Release -nologo
+      - name: Build the portable zip
+        shell: pwsh
+        run: ./packaging/build-portable.ps1 -Version $env:GITHUB_REF_NAME.TrimStart('v')
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $zip = "artifacts/portable/SvaraSaar-$version-win-x64.zip"
+          gh release create $env:GITHUB_REF_NAME $zip "$zip.sha256" --title "SvaraSaar $version" --notes-file packaging/release-notes.md

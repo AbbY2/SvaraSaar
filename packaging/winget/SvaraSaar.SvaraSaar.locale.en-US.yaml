@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: SvaraSaar.SvaraSaar
+PackageVersion: {{VERSION}}
+PackageLocale: en-US
+Publisher: {{PUBLISHER_NAME}}
+PackageName: SvaraSaar
+License: MIT
+LicenseUrl: https://github.com/AbbY2/SvaraSaar/blob/main/LICENSE
+PublisherUrl: https://github.com/AbbY2
+PackageUrl: https://github.com/AbbY2/SvaraSaar
+ShortDescription: Private meeting notes for Hindi, English and Hinglish calls, made on your PC.
+Description: |-
+  SvaraSaar listens during Teams, Zoom and browser calls (after you say yes), transcribes on your PC,
+  and turns meetings into topics, decisions and to-dos. Nothing leaves your PC unless you choose a cloud
+  model. Includes svarasaar-mcp so Claude Code can read and write your notes.
+Tags:
+  - meeting-notes
+  - transcription
+  - hinglish
+  - hindi
+  - whisper
+  - mcp
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

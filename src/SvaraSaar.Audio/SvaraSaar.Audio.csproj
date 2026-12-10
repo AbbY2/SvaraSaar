@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Capture (mic, per-app loopback), echo cancel, speech detection and the crash-safe clip queue. -->
+  <PropertyGroup>
+    <TargetFramework>$(SvaraSaarWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SvaraSaarWindowsMin)</SupportedOSPlatformVersion>
+    <!-- ProcessTree reads the Toolhelp process snapshot (fixed-size name buffer). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SvaraSaar.Core\SvaraSaar.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" />
+    <PackageReference Include="NAudio.Core" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+    <PackageReference Include="SoundFlow.Extensions.WebRtc.Apm" />
+  </ItemGroup>
+</Project>

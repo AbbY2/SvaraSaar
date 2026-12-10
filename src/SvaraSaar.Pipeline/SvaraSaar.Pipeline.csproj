@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Wires the parts together: capture -> speech detection -> clip spool -> speech-to-text -> database.
+       Shared by the app and the developer command line. -->
+  <PropertyGroup>
+    <TargetFramework>$(SvaraSaarWindowsTfm)</TargetFramework>
+    <SupportedOSPlatformVersion>$(SvaraSaarWindowsMin)</SupportedOSPlatformVersion>
+    <!-- CrashRestart calls kernel32 through LibraryImport. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SvaraSaar.Audio\SvaraSaar.Audio.csproj" />
+    <ProjectReference Include="..\SvaraSaar.Speech\SvaraSaar.Speech.csproj" />
+    <ProjectReference Include="..\SvaraSaar.Data\SvaraSaar.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Win32.SystemEvents" />
+  </ItemGroup>
+</Project>

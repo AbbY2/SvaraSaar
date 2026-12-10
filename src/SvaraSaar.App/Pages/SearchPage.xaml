@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<local:HostPage
+    x:Class="SvaraSaar.App.Pages.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SvaraSaar.App.Pages">
+    <Grid Padding="32,18,32,24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="2">
+            <TextBlock Text="Search" Style="{StaticResource SvPageTitle}" />
+            <TextBlock Style="{StaticResource SvPageSubtitle}" Text="Exact words in everything heard, notes and to-dos, in Hindi or English. To ask a question instead, use Ask." />
+        </StackPanel>
+        <AutoSuggestBox x:Name="Query" Grid.Row="1" QueryIcon="Find" MaxWidth="720" HorizontalAlignment="Left" MinWidth="460"
+                        PlaceholderText="Search words, for example: invoice timeout" QuerySubmitted="OnSearch" />
+        <Border Grid.Row="2" Style="{StaticResource SvCard}" Padding="8">
+            <Grid>
+                <ListView x:Name="Results" SelectionMode="None" IsItemClickEnabled="True" ItemClick="OnOpenHit"
+                          ToolTipService.ToolTip="Click a result to open its meeting">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:HitItem">
+                            <StackPanel Padding="4,10" Spacing="3">
+                                <TextBlock Style="{StaticResource SvCaption}">
+                                    <Run Text="{x:Bind Kind}" FontWeight="SemiBold" /><Run Text=" · " /><Run Text="{x:Bind Day}" />
+                                </TextBlock>
+                                <TextBlock Text="{x:Bind Text}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <TextBlock x:Name="Empty" Visibility="Collapsed" Margin="12" Style="{StaticResource SvPageSubtitle}" Text="Nothing found." />
+            </Grid>
+        </Border>
+    </Grid>
+</local:HostPage>

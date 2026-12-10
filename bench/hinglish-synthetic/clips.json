@@ -1,0 +1,142 @@
+{
+  "about": "Office Hinglish test sentences for the speech-to-text bench. The WAV files here are SYNTHETIC: Windows English voices (David, Zira) reading the romanized text, because no Hindi voice is installed. They compare settings fairly but are not real speech. Record real clips with: svarasaar bench record bench\\real --from bench\\hinglish-synthetic\\clips.json",
+  "vocabulary": "P0, QA, UAT, PROD, API, LeadImportService, Angular, Jira, sprint, stored procedure, merge request, payment gateway",
+  "clips": [
+    {
+      "id": "01-lead-import-duplicate",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 0,
+      "roman": "Lead import mein duplicate check nahi ho raha, same email se do lead ban rahe hain.",
+      "mixed": "Lead import में duplicate check नहीं हो रहा, same email से दो lead बन रहे हैं।",
+      "keywords": ["lead import", "duplicate", "email"]
+    },
+    {
+      "id": "02-p0-bug-qa",
+      "voice": "Microsoft David Desktop",
+      "rate": 0,
+      "roman": "Ye P0 bug hai, kal tak QA pe deploy kar dena.",
+      "mixed": "ये P0 bug है, कल तक QA पे deploy कर देना।",
+      "keywords": ["P0", "bug", "QA", "deploy"]
+    },
+    {
+      "id": "03-fix-email-compare",
+      "voice": "Microsoft David Desktop",
+      "rate": -1,
+      "roman": "Main LeadImportService mein email compare fix kar dunga.",
+      "mixed": "मैं LeadImportService में email compare fix कर दूंगा।",
+      "keywords": ["LeadImportService", "email", "compare", "fix"]
+    },
+    {
+      "id": "04-prod-monday-uat",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 1,
+      "roman": "Production pe deploy Monday ko karenge, pehle UAT pe test kar lo.",
+      "mixed": "Production पे deploy Monday को करेंगे, पहले UAT पे test कर लो।",
+      "keywords": ["production", "deploy", "Monday", "UAT", "test"]
+    },
+    {
+      "id": "05-invoice-api-timeout",
+      "voice": "Microsoft David Desktop",
+      "rate": 0,
+      "roman": "Invoice API ka response bahut slow aa raha hai, timeout ho raha hai.",
+      "mixed": "Invoice API का response बहुत slow आ रहा है, timeout हो रहा है।",
+      "keywords": ["invoice", "API", "response", "slow", "timeout"]
+    },
+    {
+      "id": "06-dashboard-filter",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 0,
+      "roman": "Dashboard pe naya filter chahiye, date range aur project ke hisaab se.",
+      "mixed": "Dashboard पे नया filter चाहिए, date range और project के हिसाब से।",
+      "keywords": ["dashboard", "filter", "date range", "project"]
+    },
+    {
+      "id": "07-stored-procedure-null",
+      "voice": "Microsoft David Desktop",
+      "rate": 1,
+      "roman": "Stored procedure mein null value aa rahi hai, isliye report galat aa rahi hai.",
+      "mixed": "Stored procedure में null value आ रही है, इसलिए report गलत आ रही है।",
+      "keywords": ["stored procedure", "null", "value", "report"]
+    },
+    {
+      "id": "08-client-update-today",
+      "voice": "Microsoft Zira Desktop",
+      "rate": -1,
+      "roman": "Priya, client ko aaj shaam tak update bhej dena.",
+      "mixed": "Priya, client को आज शाम तक update भेज देना।",
+      "keywords": ["Priya", "client", "update"]
+    },
+    {
+      "id": "09-merge-request-pushed",
+      "voice": "Microsoft David Desktop",
+      "rate": 0,
+      "roman": "Merge request review ho gaya, main branch mein push kar diya.",
+      "mixed": "Merge request review हो गया, main branch में push कर दिया।",
+      "keywords": ["merge request", "review", "main branch", "push"]
+    },
+    {
+      "id": "10-login-captcha",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 0,
+      "roman": "Login page pe captcha kabhi kabhi load nahi hota, isko check kar lena.",
+      "mixed": "Login page पे captcha कभी कभी load नहीं होता, इसको check कर लेना।",
+      "keywords": ["login", "captcha", "load", "check"]
+    },
+    {
+      "id": "11-sprint-stories-friday",
+      "voice": "Microsoft David Desktop",
+      "rate": -1,
+      "roman": "Is sprint mein teen stories bachi hain, Friday tak close karni hain.",
+      "mixed": "इस sprint में तीन stories बची हैं, Friday तक close करनी हैं।",
+      "keywords": ["sprint", "stories", "Friday", "close"]
+    },
+    {
+      "id": "12-server-disk-full",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 1,
+      "roman": "Server ka disk full ho gaya tha, logs delete karke space bana diya.",
+      "mixed": "Server का disk full हो गया था, logs delete करके space बना दिया।",
+      "keywords": ["server", "disk", "logs", "delete", "space"]
+    },
+    {
+      "id": "13-angular-upgrade",
+      "voice": "Microsoft David Desktop",
+      "rate": 0,
+      "roman": "Angular ka version upgrade karna hai, uske baad build check karenge.",
+      "mixed": "Angular का version upgrade करना है, उसके बाद build check करेंगे।",
+      "keywords": ["Angular", "version", "upgrade", "build"]
+    },
+    {
+      "id": "14-payment-gateway-key",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 0,
+      "roman": "Rahul se pooch lo ki payment gateway ka test key kahan hai.",
+      "mixed": "Rahul से पूछ लो कि payment gateway का test key कहाँ है।",
+      "keywords": ["Rahul", "payment gateway", "test key"]
+    },
+    {
+      "id": "15-meeting-notes-jira",
+      "voice": "Microsoft David Desktop",
+      "rate": 1,
+      "roman": "Meeting ke notes bhej do, aur action items Jira mein daal do.",
+      "mixed": "Meeting के notes भेज दो, और action items Jira में डाल दो।",
+      "keywords": ["meeting", "notes", "action items", "Jira"]
+    },
+    {
+      "id": "16-english-control",
+      "voice": "Microsoft Zira Desktop",
+      "rate": 0,
+      "roman": "Please share the release notes before the client call at four.",
+      "mixed": "Please share the release notes before the client call at four.",
+      "keywords": ["release notes", "client", "call", "four"]
+    },
+    {
+      "id": "17-hindi-control",
+      "voice": "Microsoft David Desktop",
+      "rate": 0,
+      "roman": "Aaj ka kaam ho gaya, kal subah baat karte hain.",
+      "mixed": "आज का काम हो गया, कल सुबह बात करते हैं।",
+      "keywords": []
+    }
+  ]
+}

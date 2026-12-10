@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SvaraSaar.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="SvaraSaar">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Windows 11 title bar: app mark, ask box in the middle, live status on the right. -->
+        <TitleBar x:Name="AppTitleBar" Title="SvaraSaar" IsBackButtonVisible="False" IsPaneToggleButtonVisible="True"
+                  PaneToggleRequested="OnPaneToggle">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///Assets/Logo.png" />
+            </TitleBar.IconSource>
+            <TitleBar.Content>
+                <AutoSuggestBox x:Name="GlobalAsk" MinWidth="320" MaxWidth="560" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                PlaceholderText="Ask anything about your meetings"
+                                QueryIcon="Find" QuerySubmitted="OnGlobalAsk" AutomationProperties.Name="Ask your meetings" />
+            </TitleBar.Content>
+            <TitleBar.RightHeader>
+                <Border x:Name="StatusPill" Style="{StaticResource SvPill}" Margin="0,0,8,0" VerticalAlignment="Center"
+                        ToolTipService.ToolTip="What SvaraSaar is doing now">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="Gray" VerticalAlignment="Center" />
+                        <TextBlock x:Name="StatusText" FontSize="12" Text="Starting…" VerticalAlignment="Center" MaxWidth="240" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+            </TitleBar.RightHeader>
+        </TitleBar>
+
+        <NavigationView
+            x:Name="Nav"
+            Grid.Row="1"
+            IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
+            IsTitleBarAutoPaddingEnabled="False"
+            PaneDisplayMode="Left"
+            OpenPaneLength="228"
+            IsSettingsVisible="True"
+            SelectionChanged="OnSelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Today" Tag="Today">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE80F;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Ask" Tag="Ask" ToolTipService.ToolTip="Ask across all your meetings">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE8F2;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItemHeader Content="Library" />
+                <NavigationViewItem Content="Meetings" Tag="Meetings" ToolTipService.ToolTip="Every conversation in full">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE7C3;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Topics" Tag="Topics">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE8F1;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Notes" Tag="Notes">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE70B;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="People" Tag="People">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE716;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItemHeader Content="Work" />
+                <NavigationViewItem Content="Commitments" Tag="Commitments" ToolTipService.ToolTip="Promises you made and promises made to you">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE9D5;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Board" Tag="Board">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE8A9;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Search" Tag="Search">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE721;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Team" Tag="Team" ToolTipService.ToolTip="Shared topics and team rules, end-to-end encrypted">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE902;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Compliance" Tag="Compliance" ToolTipService.ToolTip="Locked transcript, audit trail and seal">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE8D7;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Insights" Tag="Insights" ToolTipService.ToolTip="Where your meeting time went">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE9F9;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Usage" Tag="Usage" ToolTipService.ToolTip="Speech minutes, model tokens, costs and limits">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE9D2;" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <Frame x:Name="ContentFrame">
+                <Frame.ContentTransitions>
+                    <TransitionCollection>
+                        <NavigationThemeTransition />
+                    </TransitionCollection>
+                </Frame.ContentTransitions>
+            </Frame>
+        </NavigationView>
+
+        <!-- Windows Hello lock: covers everything until you unlock. Listening carries on underneath. -->
+        <Grid x:Name="LockView" Grid.Row="1" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" MaxWidth="440" Margin="24">
+                <Grid Width="72" Height="72" HorizontalAlignment="Center">
+                    <Ellipse Fill="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0.18" />
+                    <FontIcon Glyph="&#xE72E;" FontSize="30" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                </Grid>
+                <TextBlock Text="SvaraSaar is locked" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" />
+                <TextBlock x:Name="LockText" TextWrapping="Wrap" TextAlignment="Center" Style="{StaticResource SvPageSubtitle}"
+                           Text="Your meetings are hidden. Listening carries on as usual." />
+                <Button x:Name="UnlockButton" HorizontalAlignment="Center" Style="{StaticResource AccentButtonStyle}" Click="OnUnlock"
+                        AutomationProperties.Name="Unlock with Windows Hello">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE928;" FontSize="16" />
+                        <TextBlock Text="Unlock with Windows Hello" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
