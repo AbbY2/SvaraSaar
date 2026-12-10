@@ -41,7 +41,7 @@
     <PackageVersion Include="System.CommandLine" Version="2.0.14" />
 
     <!-- Storage: SQLite with SQLite3 Multiple Ciphers (encrypted, FTS5 included) -->
-    <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="11.0.1" />
     <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3mc" Version="2.1.11" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.14" />
 
