@@ -11,7 +11,8 @@ App SDK runtimes, so nothing else needs installing.
 The first run downloads the speech models (a few hundred MB; larger if you pick a bigger model in Settings).
 Installing a newer version over an older one keeps your meetings and settings, and so does uninstalling.
 SvaraSaar can tell you when a new version is out: Today asks once, and you can change it in
-Settings › This PC. It is off until you say yes.
+Settings › This PC. It is off until you say yes. If you installed with the Setup.exe, **Update now** then downloads
+the new installer, checks it against its `.sha256`, installs it and reopens SvaraSaar.
 Windows SmartScreen may say "Windows protected your PC" because the files are not code-signed yet. Choose
 **More info → Run anyway** if you trust this download. You can check a file against the `.sha256` file next to it:
 

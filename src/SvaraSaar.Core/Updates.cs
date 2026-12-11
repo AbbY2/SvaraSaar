@@ -4,9 +4,12 @@ using System.Text.Json;
 namespace SvaraSaar.Core;
 
 /// <summary>A newer SvaraSaar on GitHub Releases. Both links point into the project's own GitHub repository.</summary>
-public sealed record AvailableUpdate(Version Version, Uri PageUrl, Uri? SetupUrl, Uri? ZipUrl, DateTimeOffset? Published)
+public sealed record AvailableUpdate(Version Version, Uri PageUrl, Uri? SetupUrl, Uri? ZipUrl, DateTimeOffset? Published, Uri? SetupChecksumUrl = null)
 {
     public string Number => Updates.Format(Version);
+
+    /// <summary>The installer and its .sha256 are both there, so "Update now" can download and check it.</summary>
+    public bool CanInstall => SetupUrl is not null && SetupChecksumUrl is not null;
 }
 
 /// <summary>
@@ -53,7 +56,7 @@ public static class Updates
             return null;
         }
 
-        Uri? setup = null, zip = null;
+        Uri? setup = null, zip = null, setupSum = null;
         if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
         {
             foreach (var asset in assets.EnumerateArray())
@@ -69,6 +72,10 @@ public static class Updates
                 {
                     setup = url;
                 }
+                else if (name.EndsWith("-setup-x64.exe.sha256", StringComparison.OrdinalIgnoreCase))
+                {
+                    setupSum = url;
+                }
                 else if (name.EndsWith("-win-x64.zip", StringComparison.OrdinalIgnoreCase))
                 {
                     zip = url;
@@ -78,7 +85,7 @@ public static class Updates
 
         DateTimeOffset? published = Text(root, "published_at") is { } at
             && DateTimeOffset.TryParse(at, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var p) ? p : null;
-        return new AvailableUpdate(version, page, setup, zip, published);
+        return new AvailableUpdate(version, page, setup, zip, published, setupSum);
     }
 
     /// <summary>"v0.3.30" or "0.3.30" as a version; null for pre-release tags ("v0.4.0-beta") and anything else.</summary>
@@ -93,6 +100,24 @@ public static class Updates
 
         return t.Split('.').Length is >= 2 and <= 4 && t.All(c => char.IsAsciiDigit(c) || c == '.')
             && Version.TryParse(t, out var v) ? Normalise(v) : null;
+    }
+
+    /// <summary>
+    /// The SHA-256 in a release's .sha256 file ("B535…524E  SvaraSaar-0.3.30-setup-x64.exe"), upper case, when that file
+    /// names <paramref name="fileName"/> (or no file); null when it is not a checksum for that file.
+    /// </summary>
+    public static string? ParseChecksum(string text, string fileName)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        ArgumentNullException.ThrowIfNull(fileName);
+        var parts = text.Trim().Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 0 || parts[0].Length != 64 || !parts[0].All(char.IsAsciiHexDigit))
+        {
+            return null;
+        }
+
+        var named = parts.Length > 1 ? parts[1].Trim().TrimStart('*') : null;
+        return named is null || named.Equals(fileName, StringComparison.OrdinalIgnoreCase) ? parts[0].ToUpperInvariant() : null;
     }
 
     /// <summary>"0.3.30" (three parts, as the releases are named).</summary>

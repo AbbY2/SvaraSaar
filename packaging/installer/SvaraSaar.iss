@@ -1,5 +1,5 @@
 ; SvaraSaar installer (Inno Setup 6). Built by packaging\build-installer.ps1 from the portable folder:
-;   ISCC.exe /DAppVersion=0.3.30 /DSourceDir=<portable folder> /DOutputDir=<folder> SvaraSaar.iss
+;   ISCC.exe /DAppVersion=0.3.31 /DSourceDir=<portable folder> /DOutputDir=<folder> SvaraSaar.iss
 ; Installs for the current user by default (no admin needed) into %LOCALAPPDATA%\Programs\SvaraSaar;
 ; the user can choose "all users" instead. Uninstalling keeps the meetings in %LOCALAPPDATA%\SvaraSaar.
 
@@ -61,8 +61,16 @@ Name: "{autodesktop}\SvaraSaar"; Filename: "{app}\SvaraSaar.exe"; Tasks: desktop
 
 [Run]
 Filename: "{app}\SvaraSaar.exe"; Description: "{cm:LaunchProgram,SvaraSaar}"; Flags: nowait postinstall skipifsilent
+; "Update now" in the app runs this installer with /VERYSILENT /RELAUNCH=1: open the new version when it is done.
+Filename: "{app}\SvaraSaar.exe"; Flags: nowait runasoriginaluser; Check: RelaunchAfterUpdate
 
 [Code]
+// True only for the app's own silent update, so a normal or scripted silent install never starts SvaraSaar unasked.
+function RelaunchAfterUpdate: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
+end;
+
 // The app's own "start at sign-in" switch writes these; remove them so Windows does not try to start a removed exe.
 // The meetings, settings and models in %LOCALAPPDATA%\SvaraSaar are kept, so reinstalling picks up where you left off.
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

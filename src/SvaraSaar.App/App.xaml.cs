@@ -399,6 +399,18 @@ public partial class App : Application
         Exit();
     }
 
+    /// <summary>"Update now": start the checked installer, then quit so it can replace the files. It starts the new version.</summary>
+    public async Task InstallUpdateAsync(string setupPath)
+    {
+        if (_quitting)
+        {
+            return;     // already updating (two pages finished the same download) or closing
+        }
+
+        Host!.StartInstaller(setupPath);
+        await QuitAsync("Updating with " + Path.GetFileName(setupPath)).ConfigureAwait(true);
+    }
+
     /// <summary>After "delete all data" or choosing a backup to restore: start a fresh copy of SvaraSaar, then exit this one.
     /// The new copy waits for this one to close before it starts.</summary>
     public async Task RestartAsync()

@@ -136,6 +136,141 @@ public sealed class UpdateTests
         }
     }
 
+    // ------------------------------------------------------------------ update now
+
+    private static readonly byte[] SetupBytes = Encoding.ASCII.GetBytes(new string('S', 300_000));
+
+    private static string Sha(byte[] bytes) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+
+    private static AvailableUpdate Installable() => Updates.Newer(Release(), Current)!;
+
+    private static HttpClient Serving(byte[] setup, string checksumFile) => new(new Reply(r =>
+        r.RequestUri!.AbsolutePath.EndsWith(".sha256", StringComparison.Ordinal) ? (HttpStatusCode.OK, checksumFile) : (HttpStatusCode.OK, Encoding.ASCII.GetString(setup))));
+
+    [Fact]
+    public void The_installer_and_its_checksum_make_a_release_installable()
+    {
+        var update = Installable();
+        Assert.True(update.CanInstall);
+        Assert.EndsWith("SvaraSaar-0.3.30-setup-x64.exe.sha256", update.SetupChecksumUrl!.ToString(), StringComparison.Ordinal);
+        Assert.False((update with { SetupChecksumUrl = null }).CanInstall);
+    }
+
+    [Theory]
+    [InlineData("b5350a0fdc253030ff9b844fc8d3fdb8df13c88126c99d320fdd1926e3d4524e  SvaraSaar-0.3.30-setup-x64.exe", true)]
+    [InlineData("B5350A0FDC253030FF9B844FC8D3FDB8DF13C88126C99D320FDD1926E3D4524E *SvaraSaar-0.3.30-setup-x64.exe\r\n", true)]
+    [InlineData("B5350A0FDC253030FF9B844FC8D3FDB8DF13C88126C99D320FDD1926E3D4524E", true)]
+    [InlineData("B5350A0FDC253030FF9B844FC8D3FDB8DF13C88126C99D320FDD1926E3D4524E  SvaraSaar-0.3.30-win-x64.zip", false)]
+    [InlineData("B5350A0F  SvaraSaar-0.3.30-setup-x64.exe", false)]
+    [InlineData("<html>Not found</html>", false)]
+    public void Checksum_files_are_read_for_the_right_file(string text, bool read) =>
+        Assert.Equal(read ? "B5350A0FDC253030FF9B844FC8D3FDB8DF13C88126C99D320FDD1926E3D4524E" : null,
+            Updates.ParseChecksum(text, "SvaraSaar-0.3.30-setup-x64.exe"));
+
+    [Fact]
+    public async Task A_download_that_matches_the_checksum_is_kept_and_old_ones_are_removed()
+    {
+        var dir = Directory.CreateTempSubdirectory("svarasaar-update-");
+        try
+        {
+            File.WriteAllText(Path.Combine(dir.FullName, "SvaraSaar-0.3.29-setup-x64.exe"), "old");
+            using var http = Serving(SetupBytes, $"{Sha(SetupBytes)}  SvaraSaar-0.3.30-setup-x64.exe");
+            var seen = new List<DownloadProgress>();
+
+            var path = await UpdateDownloader.DownloadSetupAsync(http, Installable(), dir.FullName, new SyncProgress(seen.Add), CancellationToken.None);
+
+            Assert.Equal(Path.Combine(dir.FullName, "SvaraSaar-0.3.30-setup-x64.exe"), path);
+            Assert.Equal(SetupBytes, File.ReadAllBytes(path));
+            Assert.Equal([path], Directory.GetFiles(dir.FullName));        // the old installer and the .part are gone
+            Assert.Equal(1.0, seen[^1].Fraction);
+            Assert.Equal("0 of 0 MB", seen[^1].Text);
+        }
+        finally
+        {
+            dir.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task A_download_that_does_not_match_the_checksum_is_deleted_and_never_returned()
+    {
+        var dir = Directory.CreateTempSubdirectory("svarasaar-update-");
+        try
+        {
+            var tampered = (byte[])SetupBytes.Clone();
+            tampered[^1] = (byte)'X';
+            using var http = Serving(tampered, $"{Sha(SetupBytes)}  SvaraSaar-0.3.30-setup-x64.exe");
+
+            await Assert.ThrowsAsync<InvalidDataException>(() =>
+                UpdateDownloader.DownloadSetupAsync(http, Installable(), dir.FullName, null, CancellationToken.None));
+            Assert.Empty(Directory.GetFiles(dir.FullName));
+
+            using var noSum = Serving(SetupBytes, "<html>rate limited</html>");
+            await Assert.ThrowsAsync<InvalidDataException>(() =>
+                UpdateDownloader.DownloadSetupAsync(noSum, Installable(), dir.FullName, null, CancellationToken.None));
+            Assert.Empty(Directory.GetFiles(dir.FullName));
+        }
+        finally
+        {
+            dir.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task A_download_that_stalls_gives_up_and_leaves_nothing_behind()
+    {
+        var dir = Directory.CreateTempSubdirectory("svarasaar-update-");
+        try
+        {
+            var sum = $"{Sha(SetupBytes)}  SvaraSaar-0.3.30-setup-x64.exe";
+            using var http = new HttpClient(new Stalling(sum));
+
+            var error = await Assert.ThrowsAsync<HttpRequestException>(() =>
+                UpdateDownloader.DownloadSetupAsync(http, Installable(), dir.FullName, null, CancellationToken.None, TimeSpan.FromMilliseconds(300)));
+
+            Assert.Contains("nothing arrived", error.Message, StringComparison.Ordinal);
+            Assert.Empty(Directory.GetFiles(dir.FullName));
+        }
+        finally
+        {
+            dir.Delete(recursive: true);
+        }
+    }
+
+    /// <summary>Answers the checksum, then sends the installer's headers and never a byte of it.</summary>
+    private sealed class Stalling(string checksum) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(request.RequestUri!.AbsolutePath.EndsWith(".sha256", StringComparison.Ordinal)
+                ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(checksum) }
+                : new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(new NeverStream()) });
+    }
+
+    private sealed class NeverStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => 0; set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken).ConfigureAwait(false);
+            return 0;
+        }
+
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+    }
+
+    private sealed class SyncProgress(Action<DownloadProgress> report) : IProgress<DownloadProgress>
+    {
+        public void Report(DownloadProgress value) => report(value);
+    }
+
     private sealed class Reply(Func<HttpRequestMessage, (HttpStatusCode, string)> answer) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)

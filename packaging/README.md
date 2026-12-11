@@ -14,8 +14,25 @@ Both are self-contained (the .NET and Windows App SDK runtimes are included) and
 
 ```powershell
 winget install JRSoftware.InnoSetup                 # once
-.\packaging\build-installer.ps1 -Version 0.3.30
+.\packaging\build-installer.ps1 -Version 0.3.31
 ```
+
+The installer also takes `/RELAUNCH=1`: with `/VERYSILENT` it opens SvaraSaar when done. The app's **Update now**
+uses it; a normal or scripted silent install never starts the app.
+
+### winget (`winget install AbbY2.SvaraSaar`)
+
+After the Release workflow has published a version, `build-winget.ps1` writes its winget manifests (templates in
+`winget-setup\`) with the installer URL, the SHA-256 from the release's `.sha256` and the release date, in the
+folder layout of https://github.com/microsoft/winget-pkgs, and runs `winget validate`:
+
+```powershell
+.\packaging\build-winget.ps1 -Version 0.3.31     # -> artifacts\winget\manifests\a\AbbY2\SvaraSaar\0.3.31\
+```
+
+Submit the folder as a pull request to winget-pkgs (from a fork, or `wingetcreate submit`). Microsoft's checks
+run on it and a moderator merges it, usually within a few days. Each later version is a new pull request with the
+new folder. (`winget\` holds the older MSIX templates used by `build-msix.ps1`.)
 
 ## MSIX
 

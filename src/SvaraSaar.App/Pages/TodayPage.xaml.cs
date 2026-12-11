@@ -130,17 +130,36 @@ public sealed partial class TodayPage : HostPage
     // ------------------------------------------------------------------ new version
 
     private static string? _updateClosed;     // what the user closed this run ("offer" or a version); it stays closed until the next start
+    private static (string Title, string Message)? _updateNote;   // the last "Update now" outcome (wait for the call, failed), kept until the next click
 
     private void ShowUpdateBar(AppHost host)
     {
-        if (host.Update is { } update)
+        UpdateProgress.Visibility = Visibility.Collapsed;
+        UpdateMain.IsEnabled = true;
+        UpdateBar.IsClosable = true;
+        if (host.Update is { } update && host.UpdateDownload is { } download)
         {
-            UpdateBar.Title = $"SvaraSaar {update.Number} is ready";
-            UpdateBar.Message = $"You have {Core.Updates.Format(AppHost.CurrentVersion)}. Your meetings, notes and settings are kept when you update.";
-            UpdateMain.Content = AppHost.InstalledWithSetup && update.SetupUrl is not null ? "Download the installer" : "Download";
+            // Downloading (it carries on if the user leaves this page and comes back).
+            UpdateBar.Title = $"Updating to SvaraSaar {update.Number}";
+            UpdateBar.Message = $"Downloading the installer ({download.Text}), then checking it against the release's checksum. You can keep working.";
+            UpdateProgress.Visibility = Visibility.Visible;
+            UpdateProgress.IsIndeterminate = download.Fraction is null;
+            UpdateProgress.Value = download.Fraction ?? 0;
+            UpdateMain.Content = "Update now";
+            UpdateMain.IsEnabled = false;
+            UpdateOther.Content = "What's new";
+            UpdateSkip.Visibility = Visibility.Collapsed;
+            UpdateBar.IsClosable = false;
+            UpdateBar.IsOpen = true;
+        }
+        else if (host.Update is { } ready)
+        {
+            (UpdateBar.Title, UpdateBar.Message) = _updateNote ?? ($"SvaraSaar {ready.Number} is ready",
+                $"You have {Core.Updates.Format(AppHost.CurrentVersion)}. Your meetings, notes and settings are kept when you update.");
+            UpdateMain.Content = host.CanInstallUpdate ? "Update now" : "Download";
             UpdateOther.Content = "What's new";
             UpdateSkip.Visibility = Visibility.Visible;
-            UpdateBar.IsOpen = _updateClosed != update.Number;
+            UpdateBar.IsOpen = _updateClosed != ready.Number;
         }
         else if (host.ShouldOfferUpdateChecks)
         {
@@ -174,12 +193,17 @@ public sealed partial class TodayPage : HostPage
             return;
         }
 
-        if (host.Update is { } update)
+        if (host.Update is { } update && host.CanInstallUpdate)
         {
-            // Setup.exe users get the next installer straight away; zip users pick their download on the release page.
-            var url = AppHost.InstalledWithSetup && update.SetupUrl is { } setup ? setup : update.PageUrl;
-            host.Events.Log("update_download", update.Number);
-            await Windows.System.Launcher.LaunchUriAsync(url);
+            await UpdateNowAsync(host, update).ConfigureAwait(true);
+            return;
+        }
+
+        if (host.Update is { } other)
+        {
+            // Zip users (and releases without a checked installer) pick their download on the release page.
+            host.Events.Log("update_download", other.Number);
+            await Windows.System.Launcher.LaunchUriAsync(other.PageUrl);
         }
         else
         {
@@ -187,6 +211,48 @@ public sealed partial class TodayPage : HostPage
         }
 
         Refresh();
+    }
+
+    /// <summary>Download and check the installer (progress shows on the bar), then install and restart. Waits out a live call.</summary>
+    private async Task UpdateNowAsync(AppHost host, Core.AvailableUpdate update)
+    {
+        _updateNote = null;
+        if (host.UpdateBlockedReason is { } wait)
+        {
+            _updateNote = ($"SvaraSaar {update.Number} is ready", wait);
+            ShowUpdateBar(host);
+            return;
+        }
+
+        try
+        {
+            var download = host.DownloadUpdateAsync();
+            ShowUpdateBar(host);
+            var setup = await download.ConfigureAwait(true);
+            if (host.UpdateBlockedReason is { } started)
+            {
+                _updateNote = ($"SvaraSaar {update.Number} is ready", started + " The installer is downloaded and checked; press Update now again afterwards.");
+                return;
+            }
+
+            UpdateBar.Title = $"Updating to SvaraSaar {update.Number}";
+            UpdateBar.Message = "Checked. SvaraSaar closes now, installs the update and opens again in about a minute.";
+            await App.CurrentApp.InstallUpdateAsync(setup).ConfigureAwait(true);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or InvalidDataException or IOException or UnauthorizedAccessException
+                                       or TaskCanceledException or InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            Core.AppLog.Error("update failed", ex);
+            _updateNote = ("The update did not finish", (ex is TaskCanceledException ? "The download took too long." : ex.Message) +
+                " Nothing was changed. Try again, or use What's new to download it yourself.");
+        }
+        finally
+        {
+            if (XamlRoot is not null)
+            {
+                ShowUpdateBar(host);
+            }
+        }
     }
 
     private async void OnUpdateOther(object sender, RoutedEventArgs e)
@@ -211,6 +277,7 @@ public sealed partial class TodayPage : HostPage
     {
         if (Host?.Update is { } update)
         {
+            _updateNote = null;
             Host.SkipUpdate(update);
             Refresh();
         }

@@ -88,6 +88,78 @@ public sealed partial class AppHost
         return Update;
     }
 
+    /// <summary>"Update now" can be offered: installed with the Setup.exe and the release has a checked installer.</summary>
+    public bool CanInstallUpdate => InstalledWithSetup && Update is { CanInstall: true };
+
+    /// <summary>Why "Update now" has to wait right now (a call is being noted), or null.</summary>
+    public string? UpdateBlockedReason =>
+        Session?.Listening == true ? "A call is being noted. SvaraSaar updates once it ends, so nothing is lost." : null;
+
+    private Task<string>? _download;
+
+    /// <summary>How far the installer download is (for Today's bar), or null when none is running.</summary>
+    public DownloadProgress? UpdateDownload { get; private set; }
+
+    /// <summary>
+    /// Download the new installer into the data folder's updates folder and check its SHA-256. One download at a time:
+    /// asking again while it runs (say after leaving Today and coming back) waits for the same one. Returns the path;
+    /// throws with a readable message when it can't (no network, stalled, checksum mismatch).
+    /// </summary>
+    public Task<string> DownloadUpdateAsync()
+    {
+        if (_download is { IsCompleted: false } running)
+        {
+            return running;
+        }
+
+        if (Update is not { CanInstall: true } update)
+        {
+            return Task.FromException<string>(new InvalidOperationException("There is no update to install."));
+        }
+
+        return _download = Task.Run(async () =>
+        {
+            UpdateDownload = new DownloadProgress(0, null);
+            try
+            {
+                var folder = Path.Combine(Paths.DataDir, "updates");
+                var progress = new SyncProgress(p => UpdateDownload = p);
+                var path = await UpdateDownloader.DownloadSetupAsync(DownloadHttp, update, folder, progress, _stop.Token).ConfigureAwait(false);
+                Events.Log("update_downloaded", update.Number);
+                AppLog.Info($"update {update.Number} downloaded and checked: {path}");
+                return path;
+            }
+            finally
+            {
+                UpdateDownload = null;
+            }
+        });
+    }
+
+    private sealed class SyncProgress(Action<DownloadProgress> report) : IProgress<DownloadProgress>
+    {
+        public void Report(DownloadProgress value) => report(value);
+    }
+
+    /// <summary>
+    /// Start the checked installer silently; it replaces this copy and starts the new one (Setup's /RELAUNCH=1). The
+    /// caller quits SvaraSaar right after, so the files are free.
+    /// </summary>
+    public void StartInstaller(string setupPath)
+    {
+        ArgumentNullException.ThrowIfNull(setupPath);
+        Events.Log("update_install", Path.GetFileName(setupPath));
+        AppLog.Info($"starting installer {setupPath}");
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(setupPath)
+        {
+            Arguments = "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /RELAUNCH=1",
+            UseShellExecute = false,
+            WorkingDirectory = Path.GetDirectoryName(setupPath)!,
+        })?.Dispose();
+    }
+
+    private static readonly HttpClient DownloadHttp = new() { Timeout = TimeSpan.FromMinutes(30) };
+
     /// <summary>Once a day while the app runs, when the user turned the check on.</summary>
     private async Task RunUpdateLoopAsync()
     {

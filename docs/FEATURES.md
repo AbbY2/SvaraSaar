@@ -478,10 +478,18 @@ submission need your accounts. See [packaging/README.md](../packaging/README.md)
 or off and has **Check now**. Once a day SvaraSaar asks GitHub for the latest release
 (`api.github.com/repos/AbbY2/SvaraSaar/releases/latest`); the request carries only `SvaraSaar/<version>` as its
 User-Agent, no account, settings or meeting data. A newer version shows "SvaraSaar 0.3.30 is ready" on Today
-with **Download** (the next Setup.exe when you installed with it, otherwise the release page), **What's new**
-and **Skip this version**. Nothing is downloaded or installed on its own. Drafts and pre-releases are never
-offered, and only links inside the project's own GitHub repository are used. Logged as
-`update_check_setting` and `update_download`.
+with **What's new** and **Skip this version**, and:
+
+- **Update now** (installed with the Setup.exe): downloads the new installer into `updates\` in the data folder,
+  showing "12 of 154 MB" on Today (it carries on if you open other pages), and keeps it only if its SHA-256
+  matches the release's `.sha256`. Then SvaraSaar closes, the installer runs silently (`/VERYSILENT /RELAUNCH=1`)
+  and opens the new version. It waits while a call is being noted, gives up when nothing arrives for a minute,
+  and on any failure changes nothing and says why.
+- **Download** (portable zip): opens the release page.
+
+Nothing is downloaded or installed until you press the button. Drafts and pre-releases are never offered, and
+only links inside the project's own GitHub repository are used. Logged as `update_check_setting`,
+`update_download`, `update_downloaded` and `update_install`.
 
 Not built yet: Whisper on the NPU (needs a Copilot+ or Core Ultra PC to build and test on; this one has no NPU; GPU speech-to-text covers the speed and battery goal meanwhile). Every other roadmap
 item, v1 and v2, is built.
