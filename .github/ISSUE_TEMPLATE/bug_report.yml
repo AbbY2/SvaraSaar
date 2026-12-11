@@ -20,7 +20,7 @@ body:
     attributes:
       label: SvaraSaar version
       description: Settings shows it, or the name of the file you downloaded.
-      placeholder: "0.3.30"
+      placeholder: "0.3.31"
     validations:
       required: true
   - type: dropdown

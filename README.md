@@ -130,7 +130,7 @@ Nothing else to install: the .NET runtime and Windows App SDK are included.
 You can check the download against the `.sha256` file on the release page:
 
 ```powershell
-Get-FileHash .\SvaraSaar-0.3.30-setup-x64.exe -Algorithm SHA256
+Get-FileHash .\SvaraSaar-0.3.31-setup-x64.exe -Algorithm SHA256
 ```
 
 ## 🧠 Who writes the notes?

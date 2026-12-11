@@ -5,8 +5,8 @@ Windows App SDK runtimes are included), plus the svarasaar CLI and svarasaar-mcp
 unzip anywhere and run SvaraSaar.exe. Models are downloaded on first run, as in the MSIX.
 
 .EXAMPLE
-.\packaging\build-portable.ps1 -Version 0.3.30
-# -> artifacts\portable\SvaraSaar-0.3.30-win-x64.zip (+ .sha256)
+.\packaging\build-portable.ps1 -Version 0.3.31
+# -> artifacts\portable\SvaraSaar-0.3.31-win-x64.zip (+ .sha256)
 #>
 param(
     [Parameter(Mandatory)] [ValidatePattern('^\d+\.\d+\.\d+$')] [string] $Version,
