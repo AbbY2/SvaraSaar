@@ -1,4 +1,4 @@
-# Push a tag like v0.3.29 to build the installer and the portable zip and publish them as a GitHub release.
+# Push a tag like v0.3.30 to build the installer and the portable zip and publish them as a GitHub release.
 # Run it by hand (Actions › Release › Run workflow) for a dry run: it builds both and keeps them as run
 # artifacts, without publishing a release.
 name: Release

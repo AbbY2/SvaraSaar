@@ -7,8 +7,8 @@ installs for the current user into %LOCALAPPDATA%\Programs\SvaraSaar, adds a Sta
 Needs Inno Setup 6 (winget install JRSoftware.InnoSetup).
 
 .EXAMPLE
-.\packaging\build-installer.ps1 -Version 0.3.29
-# -> artifacts\installer\SvaraSaar-0.3.29-setup-x64.exe (+ .sha256)
+.\packaging\build-installer.ps1 -Version 0.3.30
+# -> artifacts\installer\SvaraSaar-0.3.30-setup-x64.exe (+ .sha256)
 #>
 param(
     [Parameter(Mandatory)] [ValidatePattern('^\d+\.\d+\.\d+$')] [string] $Version
