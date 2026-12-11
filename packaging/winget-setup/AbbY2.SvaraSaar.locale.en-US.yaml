@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
 PackageIdentifier: AbbY2.SvaraSaar
 PackageVersion: {{VERSION}}
 PackageLocale: en-US
@@ -28,4 +28,4 @@ Tags:
   - whisper
 ReleaseNotesUrl: https://github.com/AbbY2/SvaraSaar/releases/tag/v{{VERSION}}
 ManifestType: defaultLocale
-ManifestVersion: 1.10.0
+ManifestVersion: 1.28.0
