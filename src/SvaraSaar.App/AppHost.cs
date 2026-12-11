@@ -605,6 +605,7 @@ public sealed partial class AppHost : IAsyncDisposable
             _ = RunTeamLoopAsync();
             _ = RunMeaningLoopAsync();
             _ = RunBackupLoopAsync();
+            _ = RunUpdateLoopAsync();
             _ = RunBuiltInLoopAsync();
             _session = new MeetingAwareSession(EffectiveSettings(), spool, _engines.NewVad, new MicUsageProbe(CallApps),
                 app => CallCaptures.For(app, Settings.Capture));

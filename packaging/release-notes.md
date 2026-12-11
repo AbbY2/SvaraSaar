@@ -10,7 +10,8 @@ App SDK runtimes, so nothing else needs installing.
 
 The first run downloads the speech models (a few hundred MB; larger if you pick a bigger model in Settings).
 Installing a newer version over an older one keeps your meetings and settings, and so does uninstalling.
-
+SvaraSaar can tell you when a new version is out: Today asks once, and you can change it in
+Settings › This PC. It is off until you say yes.
 Windows SmartScreen may say "Windows protected your PC" because the files are not code-signed yet. Choose
 **More info → Run anyway** if you trust this download. You can check a file against the `.sha256` file next to it:
 
@@ -22,4 +23,5 @@ Get-FileHash .\SvaraSaar-*-setup-x64.exe -Algorithm SHA256
 clients, and `tools\svarasaar.exe` is the command-line tool. See the README for both.
 
 Your meetings stay on your PC: transcripts and notes are kept in an encrypted database in
-`%LOCALAPPDATA%\SvaraSaar`, and nothing is sent anywhere unless you choose a cloud model in Settings.
+`%LOCALAPPDATA%\SvaraSaar`, and nothing is sent anywhere unless you choose a cloud model in Settings (or
+turn on the new-version check, which asks GitHub only for the latest version number).

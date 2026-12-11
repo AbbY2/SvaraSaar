@@ -473,5 +473,15 @@ logged.
 .appinstaller for auto-update and winget manifests. Signing needs your certificate; Store and winget
 submission need your accounts. See [packaging/README.md](../packaging/README.md).
 
+**New versions** (installer and portable zip; the MSIX updates itself): off until you say yes. Today asks once
+"Tell you when a new version of SvaraSaar is out?"; Settings → This PC → "Tell me about new versions" turns it on
+or off and has **Check now**. Once a day SvaraSaar asks GitHub for the latest release
+(`api.github.com/repos/AbbY2/SvaraSaar/releases/latest`); the request carries only `SvaraSaar/<version>` as its
+User-Agent, no account, settings or meeting data. A newer version shows "SvaraSaar 0.3.30 is ready" on Today
+with **Download** (the next Setup.exe when you installed with it, otherwise the release page), **What's new**
+and **Skip this version**. Nothing is downloaded or installed on its own. Drafts and pre-releases are never
+offered, and only links inside the project's own GitHub repository are used. Logged as
+`update_check_setting` and `update_download`.
+
 Not built yet: Whisper on the NPU (needs a Copilot+ or Core Ultra PC to build and test on; this one has no NPU; GPU speech-to-text covers the speed and battery goal meanwhile). Every other roadmap
 item, v1 and v2, is built.

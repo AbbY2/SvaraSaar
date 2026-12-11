@@ -130,7 +130,7 @@ Nothing else to install: the .NET runtime and Windows App SDK are included.
 You can check the download against the `.sha256` file on the release page:
 
 ```powershell
-Get-FileHash .\SvaraSaar-0.3.29-setup-x64.exe -Algorithm SHA256
+Get-FileHash .\SvaraSaar-0.3.30-setup-x64.exe -Algorithm SHA256
 ```
 
 ## 🧠 Who writes the notes?
@@ -166,6 +166,8 @@ Claude Code to *"process my meeting notes"*, then *"what's on my list?"*.
 - **Your rules**: retention periods, office-hours-only capture, private mode, a Windows Hello lock, and a
   tamper-evident audit trail for regulated teams.
 - **Yours to take away**: export everything as JSON and Markdown, or delete it all with one button.
+- **No surprise network calls**: the new-version check is off until you say yes, and then asks GitHub only for
+  the latest version number.
 
 Data lives in `%LOCALAPPDATA%\SvaraSaar`. Please tell the people on your calls when notes are being taken:
 SvaraSaar gives you a ready-made line to paste into the meeting chat.

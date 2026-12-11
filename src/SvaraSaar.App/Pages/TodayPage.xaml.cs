@@ -127,6 +127,95 @@ public sealed partial class TodayPage : HostPage
         _readyCheckedAt = DateTime.MinValue;       // check again on the next refresh
     }
 
+    // ------------------------------------------------------------------ new version
+
+    private static string? _updateClosed;     // what the user closed this run ("offer" or a version); it stays closed until the next start
+
+    private void ShowUpdateBar(AppHost host)
+    {
+        if (host.Update is { } update)
+        {
+            UpdateBar.Title = $"SvaraSaar {update.Number} is ready";
+            UpdateBar.Message = $"You have {Core.Updates.Format(AppHost.CurrentVersion)}. Your meetings, notes and settings are kept when you update.";
+            UpdateMain.Content = AppHost.InstalledWithSetup && update.SetupUrl is not null ? "Download the installer" : "Download";
+            UpdateOther.Content = "What's new";
+            UpdateSkip.Visibility = Visibility.Visible;
+            UpdateBar.IsOpen = _updateClosed != update.Number;
+        }
+        else if (host.ShouldOfferUpdateChecks)
+        {
+            UpdateBar.Title = "Tell you when a new version of SvaraSaar is out?";
+            UpdateBar.Message = "Once a day SvaraSaar would ask GitHub for the latest version number. Nothing about you or your meetings is sent, and nothing is installed without you.";
+            UpdateMain.Content = "Yes, tell me";
+            UpdateOther.Content = "No thanks";
+            UpdateSkip.Visibility = Visibility.Collapsed;
+            UpdateBar.IsOpen = _updateClosed != "offer";
+        }
+        else
+        {
+            UpdateBar.IsOpen = false;
+        }
+    }
+
+#pragma warning disable CA1822 // XAML event handlers must be instance methods
+    private void OnUpdateClosed(InfoBar sender, InfoBarClosedEventArgs args)
+#pragma warning restore CA1822
+    {
+        if (args.Reason == InfoBarCloseReason.CloseButton)
+        {
+            _updateClosed = Host?.Update?.Number ?? "offer";
+        }
+    }
+
+    private async void OnUpdateMain(object sender, RoutedEventArgs e)
+    {
+        if (Host is not { } host)
+        {
+            return;
+        }
+
+        if (host.Update is { } update)
+        {
+            // Setup.exe users get the next installer straight away; zip users pick their download on the release page.
+            var url = AppHost.InstalledWithSetup && update.SetupUrl is { } setup ? setup : update.PageUrl;
+            host.Events.Log("update_download", update.Number);
+            await Windows.System.Launcher.LaunchUriAsync(url);
+        }
+        else
+        {
+            host.AnswerUpdateOffer(true);
+        }
+
+        Refresh();
+    }
+
+    private async void OnUpdateOther(object sender, RoutedEventArgs e)
+    {
+        if (Host is not { } host)
+        {
+            return;
+        }
+
+        if (host.Update is { } update)
+        {
+            await Windows.System.Launcher.LaunchUriAsync(update.PageUrl);
+        }
+        else
+        {
+            host.AnswerUpdateOffer(false);
+            Refresh();
+        }
+    }
+
+    private void OnUpdateSkip(object sender, RoutedEventArgs e)
+    {
+        if (Host?.Update is { } update)
+        {
+            Host.SkipUpdate(update);
+            Refresh();
+        }
+    }
+
     protected override void Refresh()
     {
         var host = Host!;
@@ -152,6 +241,7 @@ public sealed partial class TodayPage : HostPage
             _ = CheckReadinessAsync();
         }
 
+        ShowUpdateBar(host);
         ConsentBar.IsOpen = host.Session?.NeedsConsent == true;
         if (ConsentBar.IsOpen)
         {

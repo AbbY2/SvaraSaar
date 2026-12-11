@@ -64,6 +64,16 @@
                 <controls:SettingsCard Glyph="&#xE9D9;" Header="Low CPU priority" Description="Other apps stay fast while SvaraSaar works.">
                     <ToggleSwitch x:Name="LowPriority" />
                 </controls:SettingsCard>
+                <controls:SettingsCard x:Name="UpdatesCard" Glyph="&#xE895;" Header="Tell me about new versions" ContentBelow="True"
+                                       Description="Once a day, asks GitHub for the latest version number. Nothing about you or your meetings is sent; nothing is installed without you.">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <ToggleSwitch x:Name="UpdatesOn" />
+                            <Button x:Name="UpdateCheckNow" Content="Check now" Click="OnCheckUpdateNow" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock x:Name="UpdateStatus" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource SvCaption}" />
+                    </StackPanel>
+                </controls:SettingsCard>
 
                 <TextBlock Text="Shortcuts" Style="{StaticResource SvSectionHeader}" />
                 <controls:SettingsCard Glyph="&#xE765;" Header="Keyboard shortcuts in any app" Description="Work even when SvaraSaar is in the tray. Each press is confirmed in a notification.">

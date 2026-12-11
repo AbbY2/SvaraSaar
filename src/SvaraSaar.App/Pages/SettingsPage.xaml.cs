@@ -100,6 +100,9 @@ public sealed partial class SettingsPage : HostPage
         _ = ShowStartupAsync();
         DeferOnBattery.IsOn = s.Schedule.DeferOnBattery;
         LowPriority.IsOn = s.Startup.LowPriority;
+        UpdatesCard.Visibility = Show(AppHost.CanCheckForUpdates);
+        UpdatesOn.IsOn = s.Updates.Check;
+        ShowUpdateStatus();
         var secrets = new SecretStore(Host.Paths.SecretsPath);
         IcsUrl.PlaceholderText = secrets.Get(Integrations.CalendarSync.SecretName) is null ? "Not connected" : "Connected (leave empty to keep it)";
         BriefMinutes.Value = s.Calendar.BriefMinutesBefore;
@@ -201,6 +204,7 @@ public sealed partial class SettingsPage : HostPage
                 DeferOnBattery = DeferOnBattery.IsOn,
             },
             Startup = s.Startup with { StartAtLogin = StartAtLogin.IsOn, LowPriority = LowPriority.IsOn },
+            Updates = s.Updates with { Check = UpdatesOn.IsOn, Asked = s.Updates.Asked || UpdatesOn.IsOn != s.Updates.Check },
             Speakers = s.Speakers with { Enabled = Voices.IsOn, MyName = MyName.Text.Trim().Length > 0 ? MyName.Text.Trim() : "Me" },
             Speech = s.Speech with
             {
@@ -318,6 +322,36 @@ public sealed partial class SettingsPage : HostPage
         }
 
         _ = ApplyStartupAsync(StartAtLogin.IsOn);
+    }
+
+    // ------------------------------------------------------------------ new versions
+
+    private void ShowUpdateStatus()
+    {
+        var host = Host!;
+        var mine = $"You have {Core.Updates.Format(AppHost.CurrentVersion)}.";
+        UpdateStatus.Text = host.Update is { } u ? $"{mine} SvaraSaar {u.Number} is ready: see Today."
+            : host.UpdateError is { } error ? $"{mine} The last check failed: {error}"
+            : host.UpdateCheckedAt is { } at && host.Settings.Updates.Skipped is { } skipped
+                && Core.Updates.ParseVersion(skipped) is { } sv && sv > Core.Updates.ParseVersion(Core.Updates.Format(AppHost.CurrentVersion))
+                ? $"{mine} You skipped {skipped}; a later version will be offered (checked {at:d MMM HH:mm})."
+            : host.UpdateCheckedAt is { } at2 ? $"{mine} Up to date (checked {at2:d MMM HH:mm})."
+            : mine;
+    }
+
+    private async void OnCheckUpdateNow(object sender, RoutedEventArgs e)
+    {
+        UpdateCheckNow.IsEnabled = false;
+        UpdateStatus.Text = "Asking GitHub…";
+        try
+        {
+            await Host!.CheckForUpdateAsync(force: true).ConfigureAwait(true);
+            ShowUpdateStatus();
+        }
+        finally
+        {
+            UpdateCheckNow.IsEnabled = true;
+        }
     }
 
     // ------------------------------------------------------------------ sound check

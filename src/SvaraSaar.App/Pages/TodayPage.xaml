@@ -81,6 +81,17 @@
                 </ItemsControl>
             </InfoBar.Content>
         </InfoBar>
+
+        <!-- A new version: asked once whether to check, then "SvaraSaar x.y.z is ready" -->
+        <InfoBar x:Name="UpdateBar" IsOpen="False" IsClosable="True" Severity="Informational" Closed="OnUpdateClosed">
+            <InfoBar.Content>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+                    <Button x:Name="UpdateMain" Click="OnUpdateMain" Style="{StaticResource AccentButtonStyle}" />
+                    <Button x:Name="UpdateOther" Click="OnUpdateOther" />
+                    <Button x:Name="UpdateSkip" Content="Skip this version" Click="OnUpdateSkip" />
+                </StackPanel>
+            </InfoBar.Content>
+        </InfoBar>
         </StackPanel>
 
         <!-- At a glance -->

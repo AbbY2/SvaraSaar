@@ -26,6 +26,8 @@ public sealed record SvaraSaarSettings
     public ReminderSettings Reminders { get; init; } = new();
 
     public AlertSettings Alerts { get; init; } = new();
+
+    public UpdateSettings Updates { get; init; } = new();
 }
 
 public sealed record CaptureSettings
