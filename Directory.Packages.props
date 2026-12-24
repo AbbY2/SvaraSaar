@@ -10,8 +10,8 @@
     <PackageVersion Include="H.NotifyIcon.WinUI" Version="2.4.1" />
 
     <!-- Audio: WASAPI capture (mic, loopback, per-process loopback) and Silero VAD on ONNX Runtime -->
-    <PackageVersion Include="NAudio.Wasapi" Version="3.3.0" />
-    <PackageVersion Include="NAudio.Core" Version="3.3.0" />
+    <PackageVersion Include="NAudio.Wasapi" Version="3.4.0" />
+    <PackageVersion Include="NAudio.Core" Version="3.4.0" />
     <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
     <!-- Word pieces for the meaning-search model (SentencePiece, XLM-R vocabulary) -->
     <PackageVersion Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
@@ -19,10 +19,10 @@
     <PackageVersion Include="SoundFlow.Extensions.WebRtc.Apm" Version="1.4.2" />
 
     <!-- Speech to text: Whisper.net (whisper.cpp) with the CPU runtime -->
-    <PackageVersion Include="Whisper.net" Version="1.9.1" />
-    <PackageVersion Include="Whisper.net.Runtime" Version="1.9.1" />
+    <PackageVersion Include="Whisper.net" Version="1.9.6" />
+    <PackageVersion Include="Whisper.net.Runtime" Version="1.9.6" />
     <!-- GPU speech-to-text through Vulkan (Intel, AMD and NVIDIA GPUs); falls back to the CPU runtime -->
-    <PackageVersion Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" />
+    <PackageVersion Include="Whisper.net.Runtime.Vulkan" Version="1.9.6" />
 
     <!-- Speaker ID: sherpa-onnx speaker embeddings -->
     <PackageVersion Include="org.k2fsa.sherpa.onnx" Version="2.0.4" />
@@ -47,7 +47,7 @@
 
     <!-- MCP server -->
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
-    <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.5.0" />
 
     <!-- Tests (run on Microsoft.Testing.Platform, see global.json) -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
